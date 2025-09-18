@@ -1,0 +1,201 @@
+/* General body and font */
+body {
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  background-color: #fff8f0;
+  color: #3b2f2f;
+}
+
+/* Header styling */
+header {
+  background-color: #ff6600; /* Bright orange */
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  padding: 1rem;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+}
+
+/* Tabs container */
+nav.tabs {
+  display: flex;
+  background-color: #fff3e6;
+  border-bottom: 2px solid #ff6600;
+}
+
+/* Each tab button */
+nav.tabs button.tab-btn {
+  flex-grow: 1;
+  padding: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #ff6600;
+  border-bottom: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+nav.tabs button.tab-btn:hover:not(:disabled) {
+  background-color: #ffe6cc;
+}
+
+nav.tabs button.tab-btn.active {
+  border-color: #ff6600;
+  background-color: #fff8f0;
+  cursor: default;
+}
+
+nav.tabs button.tab-btn:disabled {
+  color: #ffcc99;
+  cursor: not-allowed;
+}
+
+/* Main content area */
+main {
+  max-width: 1024px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.table-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+.btn {
+  font-family: monospace;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 2px solid #ff6600;
+  background-color: #ff6600;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn:hover:not(:disabled) {
+  background-color: #cc5300;
+  border-color: #cc5300;
+}
+.btn:disabled {
+  background-color: #ffcc99;
+  border-color: #ffcc99;
+  cursor: not-allowed;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+th, td {
+  padding: 0.75rem;
+  border: 1px solid #ffcc99;
+  text-align: left;
+}
+th {
+  background-color: #ffcc99;
+  color: #662e00;
+}
+tbody tr:hover {
+  background-color: #fff0d6;
+}
+.action-btn {
+  background-color: transparent;
+  border: none;
+  color: #ff6600;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.action-btn:hover {
+  color: #cc5300;
+}
+@media (max-width: 600px) {
+  th, td {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+  .btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+.modal-content h2 {
+  margin-top: 0;
+  color: #ff6600;
+}
+.modal-content label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+.modal-content input {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 4px;
+  box-sizing: border-box;
+  font-family: monospace;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+.modal-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.modal-buttons button {
+    margin-left: 10px;
+  }
+ .modal {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+.btn.orange {
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.error-message {
+  color: red;
+  margin-top: 10px;
+  min-height: 18px;
+}

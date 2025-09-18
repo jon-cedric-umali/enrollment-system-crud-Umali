@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Enrollment System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>Student Enrollment System</header>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="students">Students</button>
+      <button class="tab-btn" data-tab="programs">Programs</button>
+      <button class="tab-btn" data-tab="years_semesters">
+        Years & Semesters
+      </button>
+      <button class="tab-btn" data-tab="subjects">Subjects</button>
+      <button class="tab-btn" data-tab="enrollments">
+        Enrollments
+      </button>
+    </nav>
+    <main>
+      <section id="tabContent" class="tab-content students-content">
+        <div class="table-header">
+          <button id="addStudentBtn" class="btn orange">Add Student</button>
+        </div>
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Allowance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Student rows will load here dynamically -->
+          </tbody>
+        </table>
+      </section>
+      <section
+        id="programsContent"
+        class="tab-content programs-content"
+        style="display: none"
+      >
+        <div class="table-header">
+          <button id="addProgramBtn" class="btn orange">Add Program</button>
+        </div>
+        <table id="programsTable">
+          <thead>
+            <tr>
+              <th>Program ID</th>
+              <th>Program Name</th>
+              <th>Institute Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Program rows will load here dynamically -->
+          </tbody>
+        </table>
+      </section>
+      <section
+        id="yearsSemestersSection"
+        class="tab-content years-semesters-content"
+        style="display: none"
+      >
+        <h2>Academic Years</h2>
+        <button id="addYearBtn" class="btn orange">Add Year</button>
+        <table
+          id="yearsTable"
+          class="data-table"
+          style="width: 100%; margin-bottom: 40px"
+        >
+          <thead>
+            <tr>
+              <th>Year ID</th>
+              <th>Year From</th>
+              <th>Year To</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Years will load here -->
+          </tbody>
+        </table>
+
+        <h2>Semesters</h2>
+        <button id="addSemesterBtn" class="btn orange">Add Semester</button>
+        <table id="semestersTable" class="data-table" style="width: 100%">
+          <thead>
+            <tr>
+              <th>Semester ID</th>
+              <th>Semester Name</th>
+              <th>Academic Year</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Semesters will load here -->
+          </tbody>
+        </table>
+      </section>
+      <section id="subjectsContent" class="tab-content subjects-content" style="display:none;">
+  <div class="table-header" style="margin-bottom: 10px;">
+    <button id="addSubjectBtn" class="btn orange">Add Subject</button>
+  </div>
+  <table id="subjectsTable" class="data-table" style="width: 100%;">
+    <thead>
+      <tr>
+        <th>Subject ID</th>
+        <th>Subject Name</th>
+        <th>Semester ID</th>
+        <th>Semester Name</th>
+        <th>Academic Year</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Subjects will be loaded here dynamically -->
+    </tbody>
+  </table>
+</section>
+<section
+        id="enrollmentsContent"
+        class="tab-content enrollments-content"
+        style="display:none;"
+      >
+        <h2>Student Enrollment</h2>
+
+        <!-- Student Selector -->
+        <label for="studentSelect">Select Student:</label>
+        <select id="studentSelect">
+          <option value="">-- Select a Student --</option>
+          <!-- Dynamic options will be populated -->
+        </select>
+
+        <!-- Enrollment Table -->
+        <table
+          id="enrollmentTable"
+          border="1"
+          cellpadding="5"
+          cellspacing="0"
+          style="margin-top: 1em; width: 100%;"
+        >
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Program Name</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dynamically populated single row for selected student -->
+          </tbody>
+        </table>
+
+        <!-- Subjects Enrolled Table -->
+        <h3>Subjects Enrolled</h3>
+        <table
+          id="subjectsEnrolledTable"
+          border="1"
+          cellpadding="5"
+          cellspacing="0"
+          style="width: 100%;"
+        >
+          <thead>
+            <tr>
+              <th>Subject ID</th>
+              <th>Subject Name</th>
+              <th>Semester</th>
+              <th>Academic Year</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dynamically populated with enrolled subjects or shows "No enrolled subjects" -->
+          </tbody>
+        </table>
+
+        <!-- Enroll Modal Step 1 -->
+        <div id="enrollModalStep1" class="modal" style="display:none;">
+          <div class="modal-content">
+            <h2>Enroll Student - Step 1</h2>
+            <form id="enrollFormStep1">
+              <label for="programSelect">Select Program:</label>
+              <select id="programSelect" required>
+                <option value="">-- Select Program --</option>
+                <!-- Dynamically populated programs -->
+              </select>
+
+              <label for="yearSelect">Select Academic Year:</label>
+              <select id="yearSelect" required>
+                <option value="">-- Select Year --</option>
+                <!-- Dynamically populated years -->
+              </select>
+
+              <label for="semesterSelect">Select Semester:</label>
+              <select id="semesterSelect" required disabled>
+                <option value="">-- Select Semester --</option>
+                <!-- Dynamically populated semesters based on year -->
+              </select>
+
+              <div class="modal-buttons">
+                <button type="submit">Next</button>
+                <button type="button" id="cancelStep1">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Enroll Modal Step 2 -->
+        <div id="enrollModalStep2" class="modal" style="display:none;">
+          <div class="modal-content">
+            <h2>Enroll Student - Step 2</h2>
+            <form id="enrollFormStep2">
+              <div
+                id="subjectsCheckboxes"
+                style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px;"
+              >
+                <!-- Dynamically populated checkboxes for semester subjects -->
+              </div>
+
+              <div class="modal-buttons" style="margin-top: 1em;">
+                <button type="submit">Enroll</button>
+                <button type="button" id="backStep2">Back</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Change Subject Modal -->
+        <div id="changeSubjectModal" class="modal" style="display:none;">
+          <div class="modal-content">
+            <h2>Change Enrolled Subjects</h2>
+            <form id="changeSubjectForm">
+              <div
+                id="changeSubjectsCheckboxes"
+                style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px;"
+              >
+                <!-- Dynamically populated current semester subjects checkboxes -->
+              </div>
+
+              <div class="modal-buttons" style="margin-top: 1em;">
+                <button type="submit">Save Changes</button>
+                <button type="button" id="cancelChangeSubjects">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script_students.js"></script>
+    <script src="script_programs.js"></script>
+    <script src="script_year_semester.js"></script>
+    <script src="script_subjects.js"></script>
+    <script src="script_enrollments.js"></script>
+    <script src="script_tabs.js"></script>
+  </body>
+</html>
